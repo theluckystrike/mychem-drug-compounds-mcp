@@ -1,0 +1,54 @@
+{
+  "name": "mychem-drug-compounds-mcp",
+  "version": "1.0.1",
+  "description": "Zero-key MyChem.info v1 MCP server for chemical and drug identifiers, InChIKey, DrugBank, ChEMBL, DrugCentral indications, pharmacology, and PubChem properties.",
+  "type": "module",
+  "license": "MIT",
+  "author": "theluckystrike",
+  "mcpName": "io.github.theluckystrike/mychem-drug-compounds-mcp",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/mychem-drug-compounds-mcp"
+  },
+  "homepage": "https://www.mcpstamp.com/free-servers/mychem-drug-compounds-mcp/",
+  "bin": {
+    "mychem-drug-compounds-mcp": "dist/stdio.js"
+  },
+  "main": "dist/stdio.js",
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "start": "node dist/stdio.js",
+    "deploy": "wrangler deploy --config wrangler.toml",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.25.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "mychem",
+    "drugbank",
+    "chembl",
+    "pubchem",
+    "inchikey",
+    "cheminformatics",
+    "pharmacology",
+    "cloudflare-workers"
+  ]
+}
